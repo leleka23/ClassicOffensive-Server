@@ -1,0 +1,1 @@
+# csco cameras: map;id;name;x;y;z;pitch;yaw

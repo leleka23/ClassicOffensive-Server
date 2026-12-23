@@ -1,0 +1,9 @@
+de_lake
+de_stmarc
+de_bank
+de_safehouse
+de_shortdust
+de_shortnuke
+de_sugarcane
+de_boyard
+de_chalice

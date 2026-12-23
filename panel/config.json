@@ -1,0 +1,18 @@
+{
+  "rconPassword": "CHANGEME",
+  "port": 27015,
+  "tickrate": 64,
+  "gameType": 0,
+  "gameMode": 0,
+  "skirmishId": 0,
+  "maxplayers": 0,
+  "quick": {
+    "friendlyFire": 0,
+    "botDifficulty": 1,
+    "botQuota": 0,
+    "infiniteMoney": false
+  },
+  "map": "de_dust2_csco",
+  "mapcycle": "mapcycle.txt",
+  "extraArgs": ""
+}

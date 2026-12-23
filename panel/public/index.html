@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Classic Offensive — панель сервера</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f0a13a'/%3E%3Ctext x='32' y='45' font-family='Segoe UI,Arial' font-size='32' font-weight='800' text-anchor='middle' fill='%231a1207'%3ECS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">CS</div>
+      <div>
+        <div class="brand-title">Classic Offensive</div>
+        <div class="brand-sub">панель сервера</div>
+      </div>
+    </div>
+    <nav>
+      <button class="nav active" data-tab="server"><span class="nav-ico">▣</span>Сервер</button>
+      <button class="nav" data-tab="players"><span class="nav-ico">☻</span>Игроки</button>
+      <button class="nav" data-tab="radar"><span class="nav-ico">◎</span>Радар</button>
+      <button class="nav" data-tab="plugins"><span class="nav-ico">◈</span>Плагины</button>
+      <button class="nav" data-tab="commands"><span class="nav-ico">⌘</span>Команды</button>
+      <button class="nav" data-tab="configs"><span class="nav-ico">≡</span>Конфиги</button>
+      <button class="nav" data-tab="admins"><span class="nav-ico">★</span>Админы</button>
+      <button class="nav" data-tab="maps"><span class="nav-ico">▤</span>Карты</button>
+      <button class="nav" data-tab="modes"><span class="nav-ico">◐</span>Режимы</button>
+      <button class="nav" data-tab="health"><span class="nav-ico">♥</span>Диагностика</button>
+      <button class="nav" data-tab="settings"><span class="nav-ico">⚙</span>Настройки</button>
+    </nav>
+    <div class="side-foot">
+      <span id="stateDot" class="dot"></span>
+      <span id="stateText">Проверка…</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- SERVER -->
+    <section class="tab-page active" id="tab-server">
+      <div class="page-head">
+        <h1>Сервер</h1>
+        <span class="pill" id="srvBadge">…</span>
+      </div>
+
+      <div class="banner warn" id="rconBanner" hidden></div>
+
+      <div class="cards">
+        <div class="card stat">
+          <div class="stat-label">Состояние</div>
+          <div class="stat-value" id="srvState">—</div>
+          <div class="stat-sub" id="srvHostname"></div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Карта</div>
+          <div class="stat-value" id="srvMap">—</div>
+          <div class="stat-sub" id="srvMode"></div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Игроки</div>
+          <div class="stat-value" id="srvPlayers">—</div>
+          <div class="stat-sub" id="srvPlayersSub"></div>
+        </div>
+        <div class="card stat">
+          <div class="stat-label">Порт / RCON</div>
+          <div class="stat-value" id="srvPort">—</div>
+          <div class="stat-sub" id="srvRcon">—</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn primary" id="btnStart">Запустить</button>
+        <button class="btn danger" id="btnStop">Остановить</button>
+        <button class="btn" id="btnRestart">Перезапустить</button>
+        <span class="hint" id="serverActionHint"></span>
+      </div>
+
+      <h2>Быстрые настройки</h2>
+      <div class="quick">
+        <label class="check"><input type="checkbox" id="qFf"> Friendly fire</label>
+        <label class="field">Сложность ботов
+          <select class="input" id="qDiff">
+            <option value="0">0 — легко</option>
+            <option value="1">1 — обычно</option>
+            <option value="2">2 — сложно</option>
+            <option value="3">3 — эксперт</option>
+          </select>
+        </label>
+        <label class="field">Ботов
+          <input class="input" id="qQuota" type="number" min="0" max="30">
+        </label>
+        <label class="check"><input type="checkbox" id="qMoney"> Бесконечные деньги</label>
+        <label class="field">Лимит игроков
+          <input class="input" id="qMax" type="number" min="0" max="64">
+        </label>
+        <button class="btn primary" id="btnQuick">Применить</button>
+      </div>
+      <p class="hint">Настройки применяются на ходу. Лимит игроков — только после перезапуска сервера (0 значит «как в режиме»).</p>
+
+      <h2>Как зайти на сервер</h2>
+      <div class="join">
+        <div class="join-main">
+          <div class="stat-label">Строка для друзей</div>
+          <code class="join-cmd" id="joinCmd">—</code>
+          <div class="row join-actions">
+            <button class="btn primary" id="btnCopyConnect">Копировать строку connect</button>
+            <span class="hint" id="joinStatus"></span>
+          </div>
+        </div>
+        <ol class="join-steps">
+          <li>Сервер должен быть запущен — кнопка «Запустить» выше.</li>
+          <li>Друг ставит <b>Radmin VPN</b> и заходит в твою сеть. Или подключается к тому же Wi-Fi.</li>
+          <li>В игре друг открывает консоль клавишей <b>~</b> и вставляет строку connect.</li>
+          <li>Если консоль не открывается, включи её в настройках игры.</li>
+        </ol>
+      </div>
+      <div class="join-addrs" id="joinAddrs"></div>
+      <p class="hint">Сервер слушает только один адрес — тот, что помечен «текущий». Если это Radmin VPN, друзья по домашнему Wi-Fi не зайдут: им тоже нужен Radmin.</p>
+
+      <div class="section-head">
+        <h2>Консоль сервера</h2>
+        <div class="toolbar">
+          <input class="input small" id="consoleFilter" placeholder="Фильтр по строкам…">
+          <label class="check"><input type="checkbox" id="consoleFollow" checked> Следовать</label>
+          <button class="btn small" id="btnConsoleCopy">Копировать</button>
+          <a class="btn small" href="/api/console/download">Скачать</a>
+        </div>
+      </div>
+      <div class="console" id="console"></div>
+      <div class="console-foot"><span id="consoleInfo">—</span></div>
+
+      <h2>RCON</h2>
+      <form class="row" id="rconForm" autocomplete="off">
+        <input class="input grow" id="rconCmd" placeholder="например: status, sm plugins list, changelevel de_dust2_csco">
+        <button class="btn primary" type="submit">Отправить</button>
+      </form>
+      <div class="chips" id="rconQuick">
+        <span class="chip" data-cmd="status">status</span>
+        <span class="chip" data-cmd="stats">stats</span>
+        <span class="chip" data-cmd="sm plugins list">sm plugins list</span>
+        <span class="chip" data-cmd="meta list">meta list</span>
+        <span class="chip" data-cmd="sm_botstatus">sm_botstatus</span>
+        <span class="chip" data-cmd="bot_quota">bot_quota</span>
+      </div>
+      <pre class="rcon-out" id="rconOut">—</pre>
+      <p class="hint">История команд — стрелки ↑ / ↓ в поле ввода.</p>
+    </section>
+
+    <!-- PLAYERS -->
+    <section class="tab-page" id="tab-players">
+      <div class="page-head">
+        <h1>Игроки</h1>
+        <span class="pill" id="playersPill">—</span>
+      </div>
+      <p class="hint">Список берётся из RCON-команды <code>status</code>. Кик и бан выполняются сразу, без перезапуска.</p>
+
+      <div class="banner" id="playersOff" hidden>Сервер не запущен или RCON недоступен. Запусти сервер и проверь RCON-пароль в настройках.</div>
+
+      <div class="row">
+        <button class="btn" id="btnPlayersRefresh">Обновить</button>
+        <label class="check"><input type="checkbox" id="playersAuto" checked> Автообновление</label>
+        <label class="field inline">Причина
+          <input class="input" id="actionReason" value="Кикнут админом" maxlength="160">
+        </label>
+        <label class="field inline">Бан
+          <select class="input" id="banMinutes">
+            <option value="0">навсегда</option>
+            <option value="60">1 час</option>
+            <option value="1440">1 день</option>
+            <option value="10080">7 дней</option>
+            <option value="43200">30 дней</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="playersTable">
+          <thead>
+            <tr><th>#</th><th>Имя</th><th>SteamID</th><th>Пинг</th><th>Потери</th><th>Время</th><th>Статус</th><th></th></tr>
+          </thead>
+          <tbody id="playersBody"><tr><td colspan="8" class="empty">Нет данных.</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Сообщение в чат</h2>
+      <form class="row" id="sayForm" autocomplete="off">
+        <input class="input grow" id="sayText" placeholder="Текст сообщения для всех игроков" maxlength="220">
+        <button class="btn primary" type="submit">Отправить</button>
+      </form>
+    </section>
+
+    <!-- RADAR -->
+    <section class="tab-page" id="tab-radar">
+      <div class="page-head">
+        <h1>Радар</h1>
+        <span class="pill" id="radarPill">—</span>
+      </div>
+      <div class="row">
+        <select class="input grow" id="radarMap"></select>
+        <button class="btn" id="btnRadarCurrent">Текущая карта</button>
+        <button class="btn" id="btnRadarRefresh">Обновить</button>
+        <label class="check"><input type="checkbox" id="radarNames"> Имена</label>
+      </div>
+      <p class="hint" id="radarHint">Позиции игроков обновляются автоматически, пока сервер работает.</p>
+
+      <div class="radar-layout">
+        <div class="radar-main">
+          <div class="radar-box" id="radarBox">
+            <img id="radarImg" alt="">
+            <div class="radar-markers" id="radarMarkers"></div>
+            <div class="radar-empty" id="radarEmpty" hidden></div>
+          </div>
+          <div class="radar-legend">
+            <span><i class="lg t"></i> T</span>
+            <span><i class="lg ct"></i> CT</span>
+            <span><i class="lg bomb"></i> бомба</span>
+            <span><i class="lg cam"></i> камера</span>
+            <span class="hint" id="radarUpdated"></span>
+          </div>
+        </div>
+
+        <div class="radar-side">
+          <div class="radar-side-head">
+            <h2>Игроки</h2>
+            <span class="hint" id="radarCount"></span>
+          </div>
+          <div class="list radar-list" id="radarPlayers"></div>
+
+          <div class="radar-side-head">
+            <h2>Камеры</h2>
+            <span class="hint" id="radarCamCount"></span>
+          </div>
+          <p class="hint">Камера переключает вид выбранного игрока в игре. Лучше выбирать спектатора или мёртвого игрока — живого она обездвижит.</p>
+          <div class="row">
+            <select class="input grow" id="radarTarget"></select>
+          </div>
+          <div class="row">
+            <input class="input grow" id="radarCamName" placeholder="Название новой камеры" maxlength="48">
+            <button class="btn" id="btnRadarAddCam">Добавить</button>
+          </div>
+          <div class="row">
+            <button class="btn" id="btnRadarStopCam">Выйти из камеры</button>
+          </div>
+          <div class="list radar-list" id="radarCameras"></div>
+          <p class="hint" id="radarPluginHint" hidden>Плагин live-радара не найден. Включите <code>csco_live</code> на вкладке «Плагины» и перезапустите сервер.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLUGINS -->
+    <section class="tab-page" id="tab-plugins">
+      <div class="page-head">
+        <h1>Плагины</h1>
+        <span class="pill" id="pluginsPill">—</span>
+      </div>
+      <p class="hint">Выключение переносит файл в <code>plugins/disabled</code>. Если сервер запущен, плагин загружается или выгружается сразу.</p>
+      <div class="row">
+        <input class="input grow" id="pluginSearch" placeholder="Поиск плагина…">
+        <button class="btn" id="btnPluginsRefresh">Обновить</button>
+      </div>
+      <div class="list" id="pluginList"></div>
+    </section>
+
+    <!-- COMMANDS -->
+    <section class="tab-page" id="tab-commands">
+      <div class="page-head">
+        <h1>Команды</h1>
+        <span class="pill" id="cmdCount">—</span>
+      </div>
+      <p class="hint">Список собран из файлов <code>addons/sourcemod/scripting/*.sp</code>. Для админских команд показаны права словами и буквами флагов. Нажми на команду, чтобы вставить её в RCON.</p>
+      <div class="row">
+        <input class="input grow" id="cmdSearch" placeholder="Поиск: sm_bot, карта, bot_quota...">
+      </div>
+      <div id="cmdList"></div>
+    </section>
+
+    <!-- CONFIGS -->
+    <section class="tab-page" id="tab-configs">
+      <div class="page-head">
+        <h1>Конфиги</h1>
+        <span class="pill" id="cfgPill">—</span>
+      </div>
+      <div class="row">
+        <select class="input" id="cfgSelect"></select>
+        <button class="btn" id="btnCfgReload">Открыть заново</button>
+        <button class="btn primary" id="btnCfgSave">Сохранить</button>
+        <span class="hint" id="cfgDirty"></span>
+      </div>
+      <textarea class="editor" id="cfgText" spellcheck="false" autocomplete="off"></textarea>
+      <p class="hint" id="cfgPath"></p>
+
+      <h2>Резервные копии</h2>
+      <p class="hint">Копия создаётся автоматически перед каждым сохранением конфига, админов и ротации. На файл хранится 20 копий.</p>
+      <div class="row">
+        <button class="btn" id="btnBackupNow">Сделать копию текущего файла</button>
+        <button class="btn" id="btnBackupRefresh">Обновить список</button>
+      </div>
+      <div class="list" id="backupList"></div>
+    </section>
+
+    <!-- ADMINS -->
+    <section class="tab-page" id="tab-admins">
+      <h1>Админы</h1>
+      <form class="form" id="adminForm">
+        <div class="grid2">
+          <label>Ник
+            <input class="input" id="admName" placeholder="Player" required>
+          </label>
+          <label>Тип доступа
+            <select class="input" id="admAuth">
+              <option value="steam">SteamID</option>
+              <option value="name">Ник</option>
+              <option value="ip">IP</option>
+            </select>
+          </label>
+          <label>SteamID / ник / IP
+            <input class="input" id="admIdentity" placeholder="STEAM_0:1:12345678" required>
+          </label>
+          <label>Флаги (права)
+            <input class="input" id="admFlags" value="abcdefghijk" placeholder="abcdef">
+          </label>
+          <label>Иммунитет
+            <input class="input" id="admImmunity" value="50" type="number" min="0" max="100">
+          </label>
+          <label>Пароль (не обязательно)
+            <input class="input" id="admPassword" placeholder="">
+          </label>
+        </div>
+        <button class="btn primary" type="submit">Добавить / обновить</button>
+      </form>
+      <div class="list" id="adminList"></div>
+      <p class="hint">Файл: <code>addons/sourcemod/configs/admins.cfg</code>. После сохранения админы перезагружаются на ходу.</p>
+    </section>
+
+    <!-- MAPS -->
+    <section class="tab-page" id="tab-maps">
+      <div class="page-head">
+        <h1>Карты</h1>
+        <span class="pill" id="mapsPill">—</span>
+      </div>
+      <div class="row">
+        <input class="input grow" id="mapSearch" placeholder="Поиск карты…">
+        <select class="input" id="mapSelect"></select>
+        <button class="btn primary" id="btnChangeMap">Сменить сейчас</button>
+        <button class="btn" id="btnAddCycle">Добавить в mapcycle</button>
+      </div>
+      <div class="map-grid" id="mapChips"></div>
+
+      <h2>Ротация карт</h2>
+      <div class="row">
+        <select class="input grow" id="cycleSelect"></select>
+        <span class="hint" id="cycleInfo"></span>
+      </div>
+      <textarea class="editor small" id="cycleText" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row">
+        <button class="btn primary" id="btnSaveCycle">Сохранить ротацию</button>
+        <span class="hint">Набор выбирается автоматически при смене режима.</span>
+      </div>
+    </section>
+
+    <!-- MODES -->
+    <section class="tab-page" id="tab-modes">
+      <h1>Режимы</h1>
+      <p class="hint">Режим задаётся парой <code>game_type</code> и <code>game_mode</code>. Смена на ходу делает перезагрузку карты, а новый запуск сервера берёт режим из настроек.</p>
+      <div class="grid2">
+        <label>Тип игры
+          <select class="input" id="modeType"></select>
+        </label>
+        <label>Режим
+          <select class="input" id="modeMode"></select>
+        </label>
+      </div>
+      <p class="mode-desc" id="modeDesc">Выбери режим — здесь появится описание.</p>
+      <div class="row">
+        <button class="btn primary" id="btnApplyMode">Применить</button>
+        <span class="hint" id="modeNow"></span>
+      </div>
+      <pre class="rcon-out" id="modeOut">—</pre>
+
+      <h2>Все режимы</h2>
+      <div class="mode-legend" id="modeLegend"></div>
+
+      <h2>Режимы мода вне списка</h2>
+      <p class="hint">Кнопка «Включить» задаёт <code>sv_skirmish_id</code>, нужные режим и тип игры, потом перезагружает текущую карту. Работает и на остановленном сервере: режим сохранится до запуска.</p>
+      <div class="mode-legend" id="extraLegend"></div>
+    </section>
+
+    <!-- HEALTH -->
+    <section class="tab-page" id="tab-health">
+      <div class="page-head">
+        <h1>Диагностика</h1>
+        <button class="btn small" id="btnHealthRefresh">Обновить</button>
+      </div>
+      <div class="list" id="healthList"></div>
+
+      <h2>Ошибки SourceMod</h2>
+      <p class="hint" id="healthErrFile"></p>
+      <pre class="rcon-out" id="healthErrors">—</pre>
+
+      <h2>Журналы</h2>
+      <div class="row">
+        <select class="input" id="logSelect"></select>
+        <button class="btn" id="btnLogLoad">Открыть</button>
+        <span class="hint" id="logInfo"></span>
+      </div>
+      <pre class="log-view" id="logView">Выбери журнал и нажми «Открыть».</pre>
+
+      <h2>Ротация и карты</h2>
+      <div id="healthCycle"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab-page" id="tab-settings">
+      <h1>Настройки запуска</h1>
+      <div class="banner" id="settingsBanner" hidden></div>
+      <form class="form" id="settingsForm">
+        <div class="grid2">
+          <label>Порт сервера
+            <input class="input" id="setPort" type="number" min="1" max="65535">
+          </label>
+          <label>Tickrate
+            <input class="input" id="setTickrate" type="number" min="1" max="300">
+          </label>
+          <label>Стартовая карта
+            <select class="input" id="setMap"></select>
+          </label>
+          <label>RCON пароль
+            <span class="input-group">
+              <input class="input" id="setRcon" type="password" autocomplete="new-password" placeholder="запишется в server.cfg">
+              <button class="btn small" type="button" id="btnRconShow">Показать</button>
+              <button class="btn small" type="button" id="btnRconGenerate">Создать</button>
+            </span>
+          </label>
+          <label class="span2">Доп. аргументы запуска
+            <input class="input" id="setExtra" placeholder="например: +sv_cheats 1">
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn primary" type="submit">Сохранить</button>
+          <span class="hint" id="settingsHint"></span>
+        </div>
+      </form>
+      <p class="hint">RCON нужен, чтобы менять карту, плагины, кикать игроков и reload-ить админов без перезапуска. Панель слушает только <code id="panelAddr">127.0.0.1:3080</code>.</p>
+      <div class="list" id="aboutList"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

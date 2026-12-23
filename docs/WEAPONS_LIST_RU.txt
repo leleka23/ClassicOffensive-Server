@@ -1,0 +1,177 @@
+CLASSIC OFFENSIVE - ВЕСЬ СПИСОК ОРУЖИЯ И КОМАНДЫ ВЫДАЧИ
+=========================================================
+
+КАК ВЫДАВАТЬ
+------------
+Команды вводятся в КОНСОЛИ СЕРВЕРА (чёрное окно srcds.exe), а не в консоли
+игры - сервер отклоняет чит-команды от клиента. По умолчанию выдача закрыта,
+поэтому сначала включите читы, а после тестов выключите:
+
+    sv_cheats 1
+    give weapon_ak47
+    ...
+    sv_cheats 0
+
+Обозначения в списке:
+    *  - это оружие есть в плагине csco_loadout (меню "!menu")
+    !  - по имени предмета НЕ выдаётся (нужен defindex; в плагине работает)
+    ~  - служебное/тестовое/Danger Zone: может не работать или не иметь модели
+    def N - defindex предмета в схеме мода
+
+Если какого-то оружия не хватает в меню плагина - скажи, добавлю.
+
+
+ПИСТОЛЕТЫ
+---------
+give weapon_glock            Glock-18                     def 4      *
+give weapon_usp              USP                          def 32     *
+give weapon_p228             P228                         def 36     *
+give weapon_deagle           Desert Eagle                 def 1      *
+give weapon_elite            Dual Berettas                def 2      *
+give weapon_fiveseven        Five-SeveN                   def 3      *
+give weapon_tec9             Tec-9                        def 506
+give weapon_cz75a            CZ75-Auto                    def 516
+give weapon_p250             P250                         def 519
+give weapon_hkp2000          P2000                        def 508
+give weapon_revolver         R8 Revolver                  def 517
+give weapon_usp_silencer     USP-S                        def 525
+give weapon_python           Python (револьвер)           def 417    *
+give weapon_usp_beta         USP Beta                     def 205    *
+give weapon_elite_single     Beretta (одна)               def 412    ~
+give weapon_usp_vip          USP VIP                      def 101    ~
+give weapon_beagle           Beagle                       def 527    ~
+
+
+ПИСТОЛЕТЫ-ПУЛЕМЁТЫ (SMG)
+------------------------
+give weapon_mp5navy          MP5 (CSCO)                   def 33     *
+give weapon_tmp              TMP (CSCO)                   def 34     *
+give weapon_mac10            MAC-10                       def 17     *
+give weapon_ump45            UMP-45                       def 24     *
+give weapon_p90              P90                          def 19     *
+give weapon_bizon            PP-Bizon                     def 502
+give weapon_mp7              MP7                          def 510
+give weapon_mp9              MP9                          def 518
+give weapon_mp5sd            MP5-SD                       def 501
+
+
+ВИНТОВКИ
+--------
+give weapon_ak47             AK-47                        def 7      *
+give weapon_m4a1             M4A1                         def 16     *
+give weapon_galil            Galil AR (CSCO)              def 13     *
+give weapon_famas            FAMAS                        def 10     *
+give weapon_sg552            SG 552                       def 39     *
+give weapon_aug              AUG                          def 8      *
+give weapon_m4a1_beta        M4A1 Beta                    def 204    *
+give weapon_galilar          Galil AR (класс CS:GO)       def 515
+give weapon_sg556            SG 556                       def 512
+give weapon_m4a4             M4A4                         def 526
+give weapon_m4a1_silencer    M4A1-S                       def 509
+give weapon_akm              AKM                          def 528    ~
+
+
+СНАЙПЕРСКИЕ ВИНТОВКИ
+--------------------
+give weapon_scout            SSG 08 (Scout) (CSCO)        def 40     *
+give weapon_ssg08            SSG 08 (класс CS:GO)         def 513
+give weapon_sg550            SG 550 (CSCO)                def 38     *
+give weapon_scar20           SCAR-20                      def 514
+give weapon_awp              AWP                          def 9      *
+give weapon_g3sg1            G3SG1                         def 11     *
+give weapon_awm              AWM                          def 529    ~
+
+
+ДРОБОВИКИ / ПУЛЕМЁТЫ
+--------------------
+give weapon_m3               M3 (CSCO)                    def 35     *
+give weapon_xm1014           XM1014                       def 25     *
+give weapon_nova             Nova                         def 511
+give weapon_mag7             MAG-7                        def 503
+give weapon_sawedoff         Sawed-Off                    def 505
+give weapon_m249             M249                         def 14     *
+give weapon_negev            Negev                        def 504
+give weapon_m249saw          M249 SAW                     def 530    ~
+
+
+СПЕЦ. ОРУЖИЕ CSCO
+-----------------
+give weapon_m60              M60 (пулемёт)                def 206    * !
+give weapon_law              LAW (ракетомёт)              def 201    * !
+give weapon_shield           Баллистический щит           def 202    * !
+give weapon_railgun          Рейлган                      def 421    *
+give weapon_railgun_ct       Рейлган (CT)                 def 422    ~
+give weapon_rocketlauncher   Ракетница (тест)             def 401    ~
+give weapon_dronegun         Дрон-турель                  def 419    ~
+
+
+ХОЛОДНОЕ ОРУЖИЕ
+---------------
+give weapon_knife            Нож                          def 42
+give weapon_knife_t          Нож T                        def 59
+give weapon_knife_sog        Нож SOG                      def 404    ~
+give weapon_knifegg          Золотой нож                  def 41     ~
+give weapon_claws            Когти                        def 415    ~
+give weapon_crowbar          Монтировка                   def 409    ~
+give weapon_melee            Холодное оружие (класс)      def 540    ~
+give weapon_fists            Кулаки                       def 541    ~
+give weapon_knife_ghost      Нож-призрак                  def 542    ~
+
+Ножи из меню лоадаута:
+  def 543 - нож CS:GO (CT), def 545 - нож CS:GO (T),
+  def 544 - золотой нож. Это те же weapon_knife, но с другими
+  моделями; командой give не выдаются - только через !menu.
+
+
+ГРАНАТЫ
+-------
+give weapon_hegrenade        Осколочная граната           def 44
+give weapon_flashbang        Слеповая граната             def 43
+give weapon_smokegrenade     Дымовая граната              def 45
+give weapon_molotov          Молотов                      def 203
+give weapon_incgrenade       Зажигательная (CT)           def 522
+give weapon_decoy            Ложная граната               def 521
+give weapon_concgrenade      Контузионная граната         def 413    *
+give weapon_snowball         Снежок                       def 524    *
+give weapon_taser            Тазер (Zeus)                 def 520
+give weapon_healthshot       Аптечка (healthshot)         def 57     ~
+give weapon_tagrenade        Тактическая граната          def 523    ~
+give weapon_devnade          Тестовая граната             def 414    ~
+give weapon_hegrenade_dz     Осколочная (Danger Zone)     def 410    ~
+give weapon_breachcharge     Подрывной заряд              def 550    ~
+give weapon_bumpmine         Прыжковая мина               def 552    ~
+give weapon_tablet           Планшет                       def 551    ~
+give weapon_zone_repulsor    Отталкиватель зоны           def 553    ~
+give weapon_c4               C4                           def 49     ~
+
+
+GUNGAME / VIP / ПРОЧЕЕ (служебное)
+----------------------------------
+give weapon_law_gg           LAW (GunGame)                def 301    ~
+give weapon_hegrenade_gg     Граната (GunGame)            def 302    ~
+give weapon_taser_gg         Тазер (GunGame)              def 303    ~
+give weapon_taser_dz         Тазер (Danger Zone)          def 411    ~
+give weapon_taser_vip        Тазер VIP                    def 102    ~
+give weapon_shield_primary   Щит (первичный слот)         def 402    ~
+give weapon_ammobox_zm       Ящик патронов (Zombie)       def 416    ~
+give weapon_ied              СВУ / IED                    def 418    ~
+give weapon_checkpoint       Чекпоинт (KZ)                def 420    ~
+give weapon_nosound          Тестовое (без звука)         def 406    ~
+give weapon_monitor          Тестовое (монитор)           def 407    ~
+give weapon_cubemap          Служебное (кубмапа)          def 408    ~
+
+
+ПОЛЕЗНО ЗНАТЬ
+-------------
+1) Плагин csco_loadout каждый раунд сам убирает оружие из 1-го и 2-го слота
+   и выдаёт выбранное. Поэтому выданное вручную оружие этих слотов до
+   следующего раунда, а после спавна снова будет лоадаут из меню.
+2) Если пункт с "!" не выдаётся - это нормально: такие предметы (M60, LAW,
+   щит, тазер) мод создаёт только с явным defindex. В плагине они работают,
+   потому что он создаёт их именно так.
+3) Полный список пунктов меню плагина: !menu -> 1/2/3.
+   Основное: AK-47, M4A1, Galil, FAMAS, SG552, AUG, Scout, SG550, AWP,
+   G3SG1, MP5, TMP, MAC-10, UMP-45, P90, M3, XM1014, M249.
+   Пистолеты: Glock, USP, P228, Deagle, Dual Berettas, Five-SeveN.
+   Спец.: M60, LAW, M4A1 Beta, USP Beta, рейлган, Python, контузионная
+   граната, снежок, баллистический щит.

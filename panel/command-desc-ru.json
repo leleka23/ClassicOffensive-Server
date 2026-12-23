@@ -1,0 +1,93 @@
+{
+  "sm_help": "Показать команды SourceMod и их описания",
+  "sm_searchcmd": "Поиск команд SourceMod",
+
+  "sm_admin": "Открыть меню администратора",
+
+  "sm_abortban": "Отменить бан, который ещё не записан",
+  "sm_addban": "Бан по SteamID: sm_addban <время> <steamid> [причина]",
+  "sm_ban": "Бан игрока: sm_ban <#userid|имя> <минуты|0> [причина]",
+  "sm_banip": "Бан по IP: sm_banip <ip|#userid|имя> <время> [причина]",
+  "sm_unban": "Снять бан: sm_unban <steamid|ip>",
+
+  "sm_chat": "Сообщение админам: sm_chat <текст>",
+  "sm_csay": "Большое сообщение в центре экрана: sm_csay <текст>",
+  "sm_hsay": "Подсказка вверху экрана: sm_hsay <текст>",
+  "sm_msay": "Сообщение в виде меню: sm_msay <текст>",
+  "sm_psay": "Личное сообщение игроку: sm_psay <имя|#userid> <текст>",
+  "sm_say": "Сообщение всем игрокам: sm_say <текст>",
+  "sm_tsay": "Сообщение в левом верхнем углу: sm_tsay [цвет] <текст>",
+
+  "sm_gag": "Запретить игроку писать в чат: sm_gag <игрок>",
+  "sm_mute": "Запретить игроку говорить в микрофон: sm_mute <игрок>",
+  "sm_silence": "Запретить игроку чат и микрофон: sm_silence <игрок>",
+  "sm_ungag": "Вернуть игроку чат: sm_ungag <игрок>",
+  "sm_unmute": "Вернуть игроку микрофон: sm_unmute <игрок>",
+  "sm_unsilence": "Вернуть игроку чат и микрофон: sm_unsilence <игрок>",
+
+  "sm_cancelvote": "Отменить текущее голосование",
+  "sm_cvar": "Прочитать или изменить cvar: sm_cvar <cvar> [значение]",
+  "sm_execcfg": "Выполнить конфиг: sm_execcfg <файл>",
+  "sm_kick": "Кикнуть игрока: sm_kick <#userid|имя> [причина]",
+  "sm_map": "Сменить карту: sm_map <карта>",
+  "sm_rcon": "Выполнить команду на сервере: sm_rcon <команда>",
+  "sm_reloadadmins": "Перечитать список админов (admins.cfg)",
+  "sm_resetcvar": "Сбросить cvar к значению по умолчанию: sm_resetcvar <cvar>",
+  "sm_revote": "Проголосовать ещё раз",
+  "sm_who": "Показать права игроков: sm_who [#userid|имя]",
+
+  "ff": "Показать, включён ли friendly fire",
+  "motd": "Показать окно MOTD (правила сервера)",
+  "nextmap": "Показать следующую карту",
+  "timeleft": "Показать, сколько осталось до конца карты",
+
+  "sm_vote": "Запустить голосование: sm_vote <вопрос> [ответ1]...[ответ5]",
+  "sm_voteban": "Голосование за бан игрока: sm_voteban <игрок> [причина]",
+  "sm_votekick": "Голосование за кик игрока: sm_votekick <игрок> [причина]",
+  "sm_votemap": "Голосование за карту: sm_votemap <карта> [карта2]...[карта5]",
+
+  "sm_cookies": "Показать или задать cookie игрока: sm_cookies <имя> [значение]",
+  "sm_settings": "Открыть меню клиентских настроек",
+
+  "sm_beacon": "Светящийся столб над игроком: sm_beacon <#userid|имя> [0/1]",
+  "sm_blind": "Ослепить игрока: sm_blind <#userid|имя> [сила]. Без силы — вернуть зрение.",
+  "sm_burn": "Поджечь игрока: sm_burn <#userid|имя> [секунды]",
+  "sm_drug": "Эффект наркотиков у игрока: sm_drug <#userid|имя> [0/1]",
+  "sm_firebomb": "Огненная бомба: sm_firebomb <#userid|имя> [0/1]",
+  "sm_freeze": "Заморозить игрока: sm_freeze <#userid|имя> [секунды]",
+  "sm_freezebomb": "Ледяная бомба: sm_freezebomb <#userid|имя> [0/1]",
+  "sm_gravity": "Изменить гравитацию игроку: sm_gravity <#userid|имя> [0.0–5.0]. Без числа — вернуть.",
+  "sm_noclip": "Режим полёта сквозь стены: sm_noclip <#userid|имя>",
+  "sm_timebomb": "Бомба с таймером: sm_timebomb <#userid|имя> [0/1]",
+
+  "sm_votealltalk": "Голосование за общий голосовой чат",
+  "sm_voteburn": "Голосование за поджог игрока: sm_voteburn <игрок>",
+  "sm_voteff": "Голосование за friendly fire",
+  "sm_votegravity": "Голосование за гравитацию: sm_votegravity <значение> [значение2]...[значение5]",
+  "sm_voteslay": "Голосование за убийство игрока: sm_voteslay <игрок>",
+
+  "listmaps": "Показать список карт сервера",
+  "sm_maphistory": "Показать последние сыгранные карты",
+
+  "sm_rename": "Переименовать игрока: sm_rename <#userid|имя>",
+  "sm_slap": "Ударить игрока: sm_slap <#userid|имя> [урон]",
+  "sm_slay": "Убить игрока: sm_slay <#userid|имя>",
+
+  "sm_play": "Проиграть звук игроку: sm_play <#userid|имя> <файл>",
+
+  "sm_mapvote": "Сразу запустить голосование за карту",
+  "sm_setnextmap": "Задать следующую карту: sm_setnextmap <карта>",
+
+  "sm_nominate": "Предложить карту на следующее голосование",
+  "sm_nominate_addmap": "Добавить карту в голосование: sm_nominate_addmap <карта>",
+
+  "sm_rtv": "Начать голосование за смену карты досрочно",
+
+  "sm_create_adm_tables": "Создать таблицы админов в базе SQL",
+  "sm_sql_addadmin": "Добавить админа в базу SQL",
+  "sm_sql_addgroup": "Добавить группу в базу SQL",
+  "sm_sql_deladmin": "Удалить админа из базы SQL",
+  "sm_sql_delgroup": "Удалить группу из базы SQL",
+  "sm_sql_setadmingroups": "Задать группы админа в базе SQL",
+  "sm_update_adm_tables": "Обновить таблицы админов в базе SQL"
+}
